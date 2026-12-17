@@ -1,0 +1,286 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Maafin aku, ya</title>
+<meta name="claude:search" content="Surat permintaan maaf yang romantis dalam bahasa Indonesia. Hujan teks bergaya Matrix berisi 'I LOVE YOU' dan kata sayang jatuh di latar belakang, bersama gambar hati, mawar, amplop, dan kelopak yang melayang turun. Tombol Buka surat memunculkan surat singkat yang teksnya turun dari atas, tiga janji kecil, dan dua tombol jawaban. Tampilan gelap bernuansa anggur, mawar, dan peach.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500;1,600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root {
+  /* Satu kolom di tengah: hujan teks di lapisan paling belakang, gambar dan kata jatuh di tengah, surat di kartu paling depan. */
+  color-scheme: dark;
+  --bg: #22090f;
+  --bg-glow: #4a1626;
+  --surface: rgba(44, 13, 24, .84);
+  --ink: #fff1e8;
+  --ink-soft: #e8c2c0;
+  --rose: #f26b7e;
+  --peach: #ffb48a;
+  --gold: #f4c98a;
+  --line: rgba(255, 180, 138, .28);
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(90% 60% at 50% 0%, var(--bg-glow), transparent 70%);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--font-body);
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#fall { position: fixed; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+
+.fall {
+  position: absolute;
+  top: -90px;
+  height: auto;
+  opacity: .9;
+  animation: fall var(--dur) linear forwards;
+  will-change: transform;
+}
+.fall.word { font: italic 600 1.1rem/1 var(--font-display); color: var(--peach); white-space: nowrap; }
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(var(--sway), 55vh, 0) rotate(calc(var(--rot) / 2)); }
+  to   { transform: translate3d(0, calc(100vh + 130px), 0) rotate(var(--rot)); }
+}
+
+/* Teks surat turun dari atas satu per satu saat surat dibuka. */
+.in { animation: drop-in .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * .25s); }
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-40px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in { animation-name: drop-soft; }
+  @keyframes drop-soft { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.wrap { position: relative; z-index: 2; max-width: 34rem; margin: 0 auto; }
+
+.hero { position: relative; text-align: center; padding-block: clamp(3.5rem, 14vh, 7rem) 2.5rem; }
+.hero::before {
+  content: ""; position: absolute; inset: -2rem -1.5rem; z-index: -1;
+  background: radial-gradient(closest-side, rgba(34, 9, 15, .9), rgba(34, 9, 15, 0));
+}
+.eyebrow { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--peach); }
+h1 {
+  margin: .35em 0 .3em;
+  font: italic 600 clamp(3.2rem, 15vw, 6rem)/1 var(--font-display);
+  text-wrap: balance;
+}
+h1 em { color: var(--rose); }
+.lead { max-width: 26rem; margin: 0 auto 1.6rem; font-size: 1.1rem; color: var(--ink-soft); text-wrap: pretty; }
+
+.card {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 6vw, 2.5rem);
+}
+.letter h2 { margin: 0 0 1rem; font: italic 600 2rem/1.2 var(--font-display); color: var(--gold); }
+.letter h3 { margin: 1.8rem 0 .8rem; font: italic 600 1.35rem/1.3 var(--font-display); color: var(--peach); }
+.letter p { margin: 0 0 1.1rem; text-wrap: pretty; }
+
+.promise { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: .7rem; }
+.promise li { position: relative; padding-left: 1.8rem; }
+.promise li::before {
+  content: ""; position: absolute; left: 0; top: .5em; width: 1.05rem; height: 1.05rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f26b7e' d='M50 88C10 58 8 28 30 20c12-4 20 4 20 10 0-6 8-14 20-10 22 8 20 38-20 68z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.letter .sign { margin: 1.8rem 0 0; font: italic 500 1.3rem/1.5 var(--font-display); color: var(--peach); }
+
+.ask { margin-top: 1.5rem; text-align: center; }
+.ask h2 { margin: 0 0 .4rem; font: italic 600 1.8rem/1.2 var(--font-display); color: var(--gold); }
+.ask p { margin: 0 0 1.3rem; color: var(--ink-soft); }
+.choices { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.btn {
+  font: 700 1rem/1.2 var(--font-body);
+  padding: .9rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rose);
+  cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.yes { background: var(--rose); color: #2a0a12; }
+.yes:hover { background: #ff8696; }
+.wait { background: transparent; color: var(--ink); }
+.wait:hover { background: rgba(242, 107, 126, .16); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ask .reply { min-height: 4.6rem; max-width: 26rem; margin: 1.3rem auto 0; font-size: 1.05rem; color: var(--ink); text-wrap: pretty; }
+</style>
+
+<canvas id="rain" aria-hidden="true"></canvas>
+<div id="fall" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Surat kecil untuk kamu</p>
+    <h1>Maafin aku, <em>ya.</em></h1>
+    <p class="lead">Aku tahu aku udah bikin kamu sedih. Aku nggak mau cuma kirim kata maaf, jadi aku tulis surat buat kamu.</p>
+    <button class="btn yes" id="buka" type="button" aria-controls="surat">Buka surat</button>
+  </header>
+
+  <article class="letter card" id="surat" hidden>
+    <h2>Sayang,</h2>
+    <p>Aku udah mikir lama gimana cara bilangnya. Lewat chat rasanya terlalu singkat, jadi aku bikin ini buat kamu. Aku minta maaf udah bikin kamu sedih, kecewa, dan capek sama sikapku.</p>
+    <p>Aku nggak mau cari-cari alasan. Kamu pantas dapat orang yang mau dengerin sampai selesai. Aku salah, dan aku mau belajar dari ini.</p>
+    <p>Hari-hari tanpa ngobrol sama kamu sepi banget. Aku baru sadar, hal-hal kecil kayak ketawa kamu, cerita random kamu, dan voice note panjang kamu itu yang bikin hariku terasa pulang.</p>
+    <p>Sayang, aku nulis ini karena aku beneran pengen minta maaf dari lubuk hati aku yang paling dalam atas apa yang udah aku lakuin dan bikin kamu kesel. Aku sadar banget kalau kemarin aku udah bikin kamu kecewa dan nggak nyaman. Sama sekali nggak ada niat buat nyakitin perasaan kamu atau bikin kamu merasa sendirian. Aku nggak mau nyari-nyari alasan atau ngebela diri, karena faktanya aku memang salah dan nggak seharusnya bersikap kayak gitu ke kamu. Harusnya aku bisa lebih sabar, lebih peka, dan lebih mikirin perasaan kamu dulu sebelum bertindak atau ngomong.
+ Kamu itu berarti banget buat aku, dan ngeliat kamu sedih atau marah karena ulahku bikin aku ikut ngerasa bersalah dan nyesel banget. Nggak enak banget rasanya kalau lagi berjarak gini sama kamu. Kamu berhak kecewa, dan aku terima semua rasa nggak nyaman kamu sekarang. Hubungan kita ini penting banget buat aku, dan aku nggak mau ngerusak kepercayaan yang udah kita bangun pelan-pelan.
+ Tolong kasih aku waktu buat ngebuktiin kalau aku beneran mau belajar, lebih jujur, lebih terbuka, dan lebih hati-hati sama sikapku ke depannya. Aku mau berubah jadi lebih baik buat kita, dan nggak mau ngulangin hal yang sama. Kalau sekarang kamu masih butuh waktu buat nenangin diri, aku ngerti kok, aku bakal nungguin kamu sampai kamu siap ngobrol lagi. Jangan lama-lama marahnya
+</p>
+    <p>Aku nggak minta kamu langsung baik-baik aja. Ambil waktu sebanyak yang kamu butuh. Aku tetap di sini.</p>
+    <h3>Janji kecil dari aku</h3>
+    <ul class="promise">
+      <li>AKU BAKAL NURUT SAMA KAMU.</li>
+      <li>AKU GABAKAL NGELAKUIN HAL YANG KAMU LARANG.</li>
+      <li>AKU TIDAK AKAN NGELAKUIN KESALAHAN YANG SAMA.</li>
+    </ul>
+    <p>Aku cuma pengin satu hal: kesempatan buat bikin kamu senyum lagi.</p>
+    <p class="sign">Yang selalu sayang kamu,<br>aku</p>
+  </article>
+
+  <section class="ask card" id="ask" hidden>
+    <h2>Jadi, gimana, sayang?</h2>
+    <p>Jawab sejujurnya aja. Aku siap dengerin.</p>
+    <div class="choices">
+      <button class="btn yes" id="maafin" type="button">Aku maafin kamu</button>
+      <button class="btn wait" id="waktu" type="button">Aku butuh waktu dulu</button>
+    </div>
+    <p class="reply" id="balas" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* Gerakan tetap jalan walau perangkat meminta animasi dikurangi, tapi lebih pelan dan tanpa goyang/putar. */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SLOW = reduce ? .5 : 1;
+
+  /* ---------- Hujan teks ala Matrix ---------- */
+  var cv = document.getElementById('rain'), cx = cv.getContext('2d');
+  var PHRASES = ['I LOVE YOU 🤍', 'MAAFIN AKU', 'SAYANG', 'AKU SAYANG KAMU', 'RINDU KAMU', 'I MISS YOU', 'FOREVER', 'KAMU RUMAHKU'];
+  var COL = 24, W = 0, H = 0, cols = [];
+
+  function makeCol(i) {
+    var p = Array.from(PHRASES[Math.random() * PHRASES.length | 0]);
+    var tail = 8 + (Math.random() * 14 | 0);
+    return { x: i * COL + COL / 2, p: p, off: Math.random() * p.length | 0, tail: tail,
+             speed: (.15 + Math.random() * .35) * SLOW, head: Math.random() * (Math.ceil(H / COL) + tail) };
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    cx.font = '700 16px Nunito, system-ui, sans-serif';
+    cx.textAlign = 'center';
+    cx.textBaseline = 'middle';
+    cols.forEach(function (c) {
+      var h = Math.floor(c.head);
+      for (var k = 0; k <= c.tail; k++) {
+        var r = h - k;
+        if (r < 0 || r * COL > H) continue;
+        var ch = c.p[(r + c.off) % c.p.length];
+        if (ch === ' ') continue;
+        cx.globalAlpha = k === 0 ? .9 : .5 * (1 - k / c.tail);
+        cx.fillStyle = k === 0 ? '#fff1e8' : (k < 3 ? '#ffb8a8' : '#f26b7e');
+        cx.fillText(ch, c.x, r * COL + COL / 2);
+      }
+    });
+    cx.globalAlpha = 1;
+  }
+  function resize() {
+    var d = Math.min(devicePixelRatio || 1, 2), nw = innerWidth;
+    H = innerHeight;
+    cv.width = nw * d; cv.height = H * d;
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    if (nw !== W) { W = nw; cols = Array.from({ length: Math.ceil(W / COL) }, function (_, i) { return makeCol(i); }); }
+    draw();
+  }
+  var last = 0;
+  function tick(t) {
+    var dt = Math.min(t - last, 50) / 16.7; last = t;
+    cols.forEach(function (c, i) {
+      c.head += c.speed * dt;
+      if ((c.head - c.tail) * COL > H) { var n = makeCol(i); n.head = -Math.random() * 8; cols[i] = n; }
+    });
+    draw();
+    requestAnimationFrame(tick);
+  }
+  resize();
+  addEventListener('resize', resize);
+  requestAnimationFrame(tick);
+
+  /* ---------- Gambar dan kata yang jatuh dari atas ---------- */
+  var NS = 'xmlns="http://www.w3.org/2000/svg"';
+  var HEART = 'M50 88C10 58 8 28 30 20c12-4 20 4 20 10 0-6 8-14 20-10 22 8 20 38-20 68z';
+  function heart(a, b) {
+    return '<svg ' + NS + ' viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><path fill="url(#g)" d="' + HEART + '"/><path d="M27 30c4-5 11-6 16-1" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg>';
+  }
+  var ROSE = '<svg ' + NS + ' viewBox="0 0 100 120"><path d="M50 66C51 86 48 104 45 117" fill="none" stroke="#5f8a4e" stroke-width="4" stroke-linecap="round"/><path d="M48 98C37 93 29 95 22 89c10-5 22-2 26 9z" fill="#6c9b57"/><g transform="translate(50 42)"><g fill="#a8172f"><ellipse rx="17" ry="31"/><ellipse rx="17" ry="31" transform="rotate(60)"/><ellipse rx="17" ry="31" transform="rotate(120)"/></g><circle r="22" fill="#d83552"/><path d="M-14-4C-10-18 10-18 14-4 10 10-10 10-14-4z" fill="#ef6b82"/><path d="M-7 0C-5-9 6-9 7-2 5 5-4 6-7 0z" fill="#c2263f"/></g></svg>';
+  var ENVELOPE = '<svg ' + NS + ' viewBox="0 0 120 90"><rect x="4" y="10" width="112" height="76" rx="8" fill="#ffe3d4"/><path d="M4 18Q4 10 12 10H108Q116 10 116 18L60 54z" fill="#ffc9b8"/><path d="M4 18L60 54 116 18" fill="none" stroke="#e58a8a" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(47 38) scale(.26)"><path fill="#d83552" d="' + HEART + '"/></g></svg>';
+  var PETAL = '<svg ' + NS + ' viewBox="0 0 60 90"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#e0405f"/></linearGradient></defs><path d="M30 4C56 30 54 70 30 86 6 70 4 30 30 4z" fill="url(#p)"/></svg>';
+  var SPARK = '<svg ' + NS + ' viewBox="0 0 100 100"><path d="M50 4 58 42 96 50 58 58 50 96 42 58 4 50 42 42z" fill="#f4c98a"/></svg>';
+  var ART = [heart('#ff8a9b', '#d6264a'), heart('#ffc2a1', '#f26b7e'), heart('#ffe3dc', '#ffb0b8'), ROSE, ENVELOPE, PETAL, SPARK]
+    .map(function (s) { return 'data:image/svg+xml,' + encodeURIComponent(s); });
+  var WORDS = ['I LOVE YOU 🤍', 'Maafin aku', 'Sayang', 'Rindu kamu', 'Aku sayang kamu'];
+
+  var layer = document.getElementById('fall');
+  function drop(o) {
+    o = o || {};
+    var isWord = Math.random() < .3, el;
+    var dur = (o.dur || 8 + Math.random() * 7) * (reduce ? 1.6 : 1);
+    var delay = o.seed ? -Math.random() * dur * .9 : (o.delay || 0);
+    if (isWord) {
+      el = document.createElement('span');
+      el.textContent = WORDS[Math.random() * WORDS.length | 0];
+      el.style.fontSize = (.95 + Math.random() * .6) + 'rem';
+    } else {
+      el = new Image(); el.alt = '';
+      el.src = ART[Math.random() * ART.length | 0];
+      el.style.width = (28 + Math.random() * 36) + 'px';
+    }
+    el.className = isWord ? 'fall word' : 'fall';
+    el.style.cssText += ';left:' + Math.random() * (isWord ? 68 : 92) + '%;--dur:' + dur + 's;--sway:' + (reduce ? 0 : Math.random() * 90 - 45) + 'px;--rot:' + (reduce ? 0 : Math.random() * 300 - 150) + 'deg;animation-delay:' + delay + 's';
+    el.onanimationend = function () { el.remove(); };
+    layer.append(el);
+  }
+  for (var i = 0; i < 9; i++) drop({ seed: true });
+  setInterval(function () {
+    if (!document.hidden && layer.childElementCount < (reduce ? 14 : 26)) drop();
+  }, reduce ? 1100 : 600);
+  function burst(n) { for (var j = 0; j < n; j++) drop({ dur: 4 + Math.random() * 4, delay: Math.random() * 1.4 }); }
+
+  /* ---------- Buka surat ---------- */
+  var letter = document.getElementById('surat'), ask = document.getElementById('ask');
+  document.getElementById('buka').onclick = function () {
+    this.hidden = true;
+    letter.hidden = false; ask.hidden = false;
+    [].slice.call(letter.children).concat(ask).forEach(function (el, i) {
+      el.style.setProperty('--i', i);
+      el.classList.add('in');
+    });
+    burst(reduce ? 6 : 14);
+    letter.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  /* ---------- Jawaban ---------- */
+  var out = document.getElementById('balas');
+  document.getElementById('maafin').onclick = function () {
+    out.textContent = 'Makasih udah mau maafin aku. Aku janji bakal jagain kepercayaan kamu. Nanti aku peluk yang lama, ya.';
+    burst(reduce ? 10 : 26);
+  };
+  document.getElementById('waktu').onclick = function () {
+    out.textContent = 'Nggak apa-apa, sayang. Ambil waktu sebanyak yang kamu mau. Aku tunggu, dan aku tetap di sini.';
+  };
+})();
+</script>
+
+</body></html>
